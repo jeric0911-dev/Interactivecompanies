@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome Email Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .test-section {
+      margin: 20px 0;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    .form-group {
+      margin: 10px 0;
+    }
+
+    label {
+      display: inline-block;
+      width: 120px;
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      width: 200px;
+      padding: 5px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🧪 Welcome Email Endpoint Test</h1>
+
+  <div class="test-section">
+    <h2>📧 Test Individual User Welcome Email</h2>
+    <form id="userForm">
+      <div class="form-group">
+        <label for="userEmail">Email:</label>
+        <input type="email" id="userEmail" value="test@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="userFirstName">First Name:</label>
+        <input type="text" id="userFirstName" value="John" required>
+      </div>
+      <div class="form-group">
+        <label for="userLastName">Last Name:</label>
+        <input type="text" id="userLastName" value="Doe" required>
+      </div>
+      <div class="form-group">
+        <label for="userUsername">Username:</label>
+        <input type="text" id="userUsername" value="johndoe123" required>
+      </div>
+      <div class="form-group">
+        <label for="userRole">Role:</label>
+        <select id="userRole">
+          <option value="Portal">Portal</option>
+          <option value="Business">Business</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+      <button type="submit">Send User Welcome Email</button>
+    </form>
+    <div id="userResult"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>🏢 Test Company Welcome Email</h2>
+    <form id="companyForm">
+      <div class="form-group">
+        <label for="companyEmail">Email:</label>
+        <input type="email" id="companyEmail" value="contact@company.com" required>
+      </div>
+      <div class="form-group">
+        <label for="companyFirstName">First Name:</label>
+        <input type="text" id="companyFirstName" value="Jane" required>
+      </div>
+      <div class="form-group">
+        <label for="companyLastName">Last Name:</label>
+        <input type="text" id="companyLastName" value="Smith" required>
+      </div>
+      <div class="form-group">
+        <label for="companyName">Company Name:</label>
+        <input type="text" id="companyName" value="ABC Corporation" required>
+      </div>
+      <div class="form-group">
+        <label for="companyRole">Role:</label>
+        <select id="companyRole">
+          <option value="Director">Director</option>
+          <option value="Manager">Manager</option>
+          <option value="Owner">Owner</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="formType">Form Type:</label>
+        <select id="formType">
+          <option value="Partner">Partner</option>
+          <option value="Standard">Standard</option>
+          <option value="Premium">Premium</option>
+        </select>
+      </div>
+      <button type="submit">Send Company Welcome Email</button>
+    </form>
+    <div id="companyResult"></div>
+  </div>
+
+  <script>
+    const BASE_URL = 'http://localhost:3001';
+
+    // Test individual user welcome email
+    document.getElementById('userForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resultDiv = document.getElementById('userResult');
+
+      const userData = {
+        email: document.getElementById('userEmail').value,
+        firstName: document.getElementById('userFirstName').value,
+        lastName: document.getElementById('userLastName').value,
+        username: document.getElementById('userUsername').value,
+        role: document.getElementById('userRole').value
+      };
+
+      try {
+        console.log('Sending user welcome email data:', userData);
+
+        const response = await fetch(`${BASE_URL}/api/email/send-welcome`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(userData)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          resultDiv.innerHTML = `<div class="result success">✅ Success: ${data.message}</div>`;
+        } else {
+          resultDiv.innerHTML = `<div class="result error">❌ Error: ${data.message}</div>`;
+        }
+
+        console.log('User welcome email response:', data);
+      } catch (error) {
+        resultDiv.innerHTML = `<div class="result error">❌ Network Error: ${error.message}</div>`;
+        console.error('User welcome email error:', error);
+      }
+    });
+
+    // Test company welcome email
+    document.getElementById('companyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resultDiv = document.getElementById('companyResult');
+
+      const companyData = {
+        email: document.getElementById('companyEmail').value,
+        firstName: document.getElementById('companyFirstName').value,
+        lastName: document.getElementById('companyLastName').value,
+        companyName: document.getElementById('companyName').value,
+        role: document.getElementById('companyRole').value,
+        formType: document.getElementById('formType').value
+      };
+
+      try {
+        console.log('Sending company welcome email data:', companyData);
+
+        const response = await fetch(`${BASE_URL}/api/email/send-company-welcome`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(companyData)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          resultDiv.innerHTML = `<div class="result success">✅ Success: ${data.message}</div>`;
+        } else {
+          resultDiv.innerHTML = `<div class="result error">❌ Error: ${data.message}</div>`;
+        }
+
+        console.log('Company welcome email response:', data);
+      } catch (error) {
+        resultDiv.innerHTML = `<div class="result error">❌ Network Error: ${error.message}</error.message}</div>`;
+        console.error('Company welcome email error:', error);
+      }
+    });
+  </script>
+</body>
+
+</html>

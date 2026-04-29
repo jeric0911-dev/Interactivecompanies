@@ -1,0 +1,26 @@
+# Database Configuration
+DB_HOST=dba.interactivecompanies.co.uk
+DB_PORT=5432
+DB_NAME=INTERACTIVE
+DB_USERNAME=admin
+DB_PASSWORD=BMXPh3wVKsG9gSP
+
+# Alternative: Database URL format
+DATABASE_URL=postgresql://admin:BMXPh3wVKsG9gSP@postgres:5432/INTERACTIVE
+
+# SMTP Configuration for Email Sending
+SMTP_HOST=smtp.interactioncasino.com
+SMTP_PORT=587
+SMTP_SECURE=SSL
+SMTP_USER=info@interactioncasino.com
+SMTP_PASS=&,23,OrToLm
+FROM_EMAIL=info@interactioncasino.com
+
+# Verification Code Settings
+VERIFICATION_CODE_EXPIRY=300000
+
+# Server Configuration
+PORT=3001
+NODE_ENV=development 
+
+RECAPTCHA_SECRET_KEY=6Ldg8IArAAAAACjjTXS7GftIcIJiuFgJ8v8-n9Ok
